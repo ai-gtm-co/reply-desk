@@ -1,0 +1,45 @@
+{
+  "authority": "none",
+  "checks": [
+    "Five coded CSVs at the control cut",
+    "Review population",
+    "Stop cases and distinct contacts"
+  ],
+  "commands": [
+    "node handoff.mjs --describe",
+    "node handoff.mjs --example",
+    "node handoff.mjs --init ../reply-desk-input",
+    "node handoff.mjs --folder ../reply-desk-input"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "cases.csv": "example/cases.csv",
+    "control.csv": "example/control.csv",
+    "events.csv": "example/events.csv",
+    "plans.csv": "example/plans.csv",
+    "register.csv": "example/register.csv"
+  },
+  "not_checked": [
+    "Message body interpretation",
+    "Whether the provider honored a stop",
+    "Authorization to contact a buyer"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {},
+  "purpose": "Count distinct stops, held cases, proposals and internal routing before follow-up.",
+  "recovery": "Check the five CSV headers, event IDs, scope, permissions and independently supplied control totals.",
+  "reviewer": "Revenue operations and channel owner",
+  "runtime": "Node.js 22.18",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "reply-desk"
+}

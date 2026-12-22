@@ -1,0 +1,39 @@
+{
+  "command": "node try-case.mjs --json",
+  "observed": {
+    "attendees": "ROUTE",
+    "effectCount": 0,
+    "numbers": [
+      {
+        "monthlyCents": 42000,
+        "offer": "Scale",
+        "seats": 41,
+        "signOn": "yes",
+        "stop": "marketing"
+      },
+      {
+        "monthlyCents": 15900,
+        "offer": "Team",
+        "seats": 9,
+        "signOn": "yes",
+        "stop": "marketing"
+      }
+    ],
+    "repaired": "REVIEW",
+    "summary": {
+      "HOLD": 9,
+      "REVIEW": 4,
+      "ROUTE": 5,
+      "cases": 18,
+      "late": 4,
+      "mixed": 8,
+      "pending_changes": 6,
+      "stop_cases": 4,
+      "stop_contacts": 3,
+      "uncertain": 1
+    },
+    "unit": "USD cents per month",
+    "withdrawn": "HOLD"
+  },
+  "sample": true
+}

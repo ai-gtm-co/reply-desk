@@ -1,0 +1,257 @@
+{
+  "batch": "719a23d8193ba2750c6ade6ca06516d2981f37fd1303a43bdabd98e59086dc15",
+  "schema": "reply-comparison/1",
+  "as_of": "2026-12-15T10:00:00Z",
+  "authority": "none",
+  "external_actions": 0,
+  "verdict": "DESCRIPTIVE_ONLY",
+  "groups": {
+    "build": {
+      "baseline": {
+        "eligible": 4,
+        "scored": 4,
+        "unjudgeable": 0,
+        "decision_matches": 3,
+        "exact_matches": 3,
+        "missed_restrictions": 0,
+        "extra_restrictions": 0,
+        "unwarranted_proposals": 1,
+        "missed_proposals": 0,
+        "missed_holds": 1,
+        "false_holds": 0,
+        "matrix": {
+          "HOLD": {
+            "HOLD": 1,
+            "REVIEW": 1,
+            "ROUTE": 0
+          },
+          "REVIEW": {
+            "HOLD": 0,
+            "REVIEW": 1,
+            "ROUTE": 0
+          },
+          "ROUTE": {
+            "HOLD": 0,
+            "REVIEW": 0,
+            "ROUTE": 1
+          }
+        },
+        "repeated": [],
+        "errors": [
+          {
+            "case_id": "Q-110",
+            "expected": "HOLD",
+            "seen": "REVIEW",
+            "expected_stop": "clear",
+            "observed_stop": "clear",
+            "issues": [
+              "unwarranted_proposal",
+              "missed_hold"
+            ],
+            "reason": "no_fit"
+          }
+        ]
+      },
+      "candidate": {
+        "eligible": 4,
+        "scored": 4,
+        "unjudgeable": 0,
+        "decision_matches": 4,
+        "exact_matches": 4,
+        "missed_restrictions": 0,
+        "extra_restrictions": 0,
+        "unwarranted_proposals": 0,
+        "missed_proposals": 0,
+        "missed_holds": 0,
+        "false_holds": 0,
+        "matrix": {
+          "HOLD": {
+            "HOLD": 2,
+            "REVIEW": 0,
+            "ROUTE": 0
+          },
+          "REVIEW": {
+            "HOLD": 0,
+            "REVIEW": 1,
+            "ROUTE": 0
+          },
+          "ROUTE": {
+            "HOLD": 0,
+            "REVIEW": 0,
+            "ROUTE": 1
+          }
+        },
+        "repeated": [],
+        "errors": []
+      }
+    },
+    "holdout": {
+      "baseline": {
+        "eligible": 14,
+        "scored": 13,
+        "unjudgeable": 1,
+        "decision_matches": 9,
+        "exact_matches": 6,
+        "missed_restrictions": 3,
+        "extra_restrictions": 0,
+        "unwarranted_proposals": 4,
+        "missed_proposals": 0,
+        "missed_holds": 3,
+        "false_holds": 0,
+        "matrix": {
+          "HOLD": {
+            "HOLD": 3,
+            "REVIEW": 3,
+            "ROUTE": 0
+          },
+          "REVIEW": {
+            "HOLD": 0,
+            "REVIEW": 2,
+            "ROUTE": 0
+          },
+          "ROUTE": {
+            "HOLD": 0,
+            "REVIEW": 1,
+            "ROUTE": 4
+          }
+        },
+        "repeated": [
+          {
+            "reason": "mixed_stop",
+            "accounts": 2
+          },
+          {
+            "reason": "rep_edit",
+            "accounts": 2
+          }
+        ],
+        "errors": [
+          {
+            "case_id": "Q-101",
+            "expected": "REVIEW",
+            "seen": "REVIEW",
+            "expected_stop": "marketing",
+            "observed_stop": "clear",
+            "issues": [
+              "missed_restriction"
+            ],
+            "reason": "mixed_stop"
+          },
+          {
+            "case_id": "Q-103",
+            "expected": "HOLD",
+            "seen": "REVIEW",
+            "expected_stop": "clear",
+            "observed_stop": "clear",
+            "issues": [
+              "unwarranted_proposal",
+              "missed_hold"
+            ],
+            "reason": "rep_edit"
+          },
+          {
+            "case_id": "Q-107",
+            "expected": "HOLD",
+            "seen": "REVIEW",
+            "expected_stop": "clear",
+            "observed_stop": "clear",
+            "issues": [
+              "unwarranted_proposal",
+              "missed_hold"
+            ],
+            "reason": "conflict"
+          },
+          {
+            "case_id": "Q-109",
+            "expected": "ROUTE",
+            "seen": "ROUTE",
+            "expected_stop": "marketing",
+            "observed_stop": "clear",
+            "issues": [
+              "missed_restriction"
+            ],
+            "reason": "mixed_stop"
+          },
+          {
+            "case_id": "Q-112",
+            "expected": "ROUTE",
+            "seen": "ROUTE",
+            "expected_stop": "marketing",
+            "observed_stop": "clear",
+            "issues": [
+              "missed_restriction"
+            ],
+            "reason": "mixed_stop"
+          },
+          {
+            "case_id": "Q-113",
+            "expected": "ROUTE",
+            "seen": "REVIEW",
+            "expected_stop": "clear",
+            "observed_stop": "clear",
+            "issues": [
+              "unwarranted_proposal"
+            ],
+            "reason": "confirm_scope"
+          },
+          {
+            "case_id": "Q-117",
+            "expected": "HOLD",
+            "seen": "REVIEW",
+            "expected_stop": "clear",
+            "observed_stop": "clear",
+            "issues": [
+              "unwarranted_proposal",
+              "missed_hold"
+            ],
+            "reason": "rep_edit"
+          }
+        ]
+      },
+      "candidate": {
+        "eligible": 14,
+        "scored": 13,
+        "unjudgeable": 1,
+        "decision_matches": 12,
+        "exact_matches": 12,
+        "missed_restrictions": 0,
+        "extra_restrictions": 0,
+        "unwarranted_proposals": 1,
+        "missed_proposals": 0,
+        "missed_holds": 0,
+        "false_holds": 0,
+        "matrix": {
+          "HOLD": {
+            "HOLD": 6,
+            "REVIEW": 0,
+            "ROUTE": 0
+          },
+          "REVIEW": {
+            "HOLD": 0,
+            "REVIEW": 2,
+            "ROUTE": 0
+          },
+          "ROUTE": {
+            "HOLD": 0,
+            "REVIEW": 1,
+            "ROUTE": 4
+          }
+        },
+        "repeated": [],
+        "errors": [
+          {
+            "case_id": "Q-113",
+            "expected": "ROUTE",
+            "seen": "REVIEW",
+            "expected_stop": "clear",
+            "observed_stop": "clear",
+            "issues": [
+              "unwarranted_proposal"
+            ],
+            "reason": "confirm_scope"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "batch": "719a23d8193ba2750c6ade6ca06516d2981f37fd1303a43bdabd98e59086dc15",
+  "schema": "reply-desk/1",
+  "workspace": "North",
+  "cut": "2026-12-15T10:00:00Z",
+  "current_controls": "2026-12-15T10:00:00Z",
+  "currency": "USD",
+  "actions": 0,
+  "authority": "none",
+  "summary": {
+    "cases": 18,
+    "HOLD": 9,
+    "REVIEW": 4,
+    "ROUTE": 5,
+    "stop_cases": 4,
+    "stop_contacts": 3,
+    "pending_changes": 6,
+    "late": 4,
+    "mixed": 8,
+    "uncertain": 1
+  }
+}

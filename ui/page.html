@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Reply desk · Revenue operations</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32"><rect x="1" y="1" width="34" height="34" rx="9" fill="#104b46"/><path d="M9 12h17l-7 7h-9m16 5H10l7-7" fill="none" stroke="#ccef9b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Reply desk</div>
+<div id="origin">Fictional queue</div>
+<div class="controls">
+<button id="open">Open CSVs</button><input id="files" type="file" accept=".csv" multiple hidden>
+<button id="reset">Reset</button>
+<button id="fields" aria-describedby="export-note" disabled>Fields ↓</button>
+<button id="save" aria-describedby="export-note" class="fill" disabled>Queue ↓</button></div>
+<p id="export-note"><b>Private exports.</b> Queue and Fields include rows hidden by filters at the selected time. Fields includes only properties with evidence. Store both CSVs securely.</p></header>
+<main>
+<details id="how"><summary>How to use this desk</summary>
+<p>Select one thread and compare what had arrived at the two review times. Every view applies the current access register, contact stops and CRM revisions. The queue makes suggestions for a human reviewer. Nothing here sends a message, changes a record or proves that an opt-out was applied.</p>
+<p>For your own coded example, select the five UTF-8 files together. Use <b>control.csv</b>, <b>cases.csv</b>, <b>register.csv</b>, <b>events.csv</b> and <b>plans.csv</b> from the supplied example as templates. Omit message text, names and addresses. Queue and Fields export the selected time, including rows hidden by filters. Fields contains only properties with evidence. Refer to Queue for full coverage.</p>
+<p>Review means proposed fields require a human. Route means an internal task remains without a field change. Hold means the record needs resolution. Keep suppression and service tasks open even when a deal is on hold.</p>
+</details>
+<div id="alert" role="alert" hidden></div>
+<div id="layout">
+<aside aria-label="Threads">
+<div class="queuehead"><h2>Queue <span id="count"></span></h2><span id="when" class="mono"></span></div>
+<label class="sr" for="search">Find case, owner or request</label>
+<input id="search" type="search" placeholder="Find case, owner or request" autocomplete="off" spellcheck="false">
+<div class="filters" id="filters"></div>
+<div id="list"></div>
+<div class="mobile"><button id="prevCase" aria-label="Previous case">← Previous</button><span id="position" class="mono"></span><button id="nextCase" aria-label="Next case">Next →</button></div>
+</aside>
+<article id="view" aria-label="Review a case">
+<div id="clock"><span class="eyebrow">Evidence received by</span><div id="times"></div></div>
+<div id="focus" aria-live="polite" tabindex="-1"></div>
+<figure id="price" data-picture aria-label="Fictional monthly price for the current and lowest adequate plan">
+<figcaption>Monthly price in USD · Fictional case Q-101</figcaption>
+<p class="claim">$261 less per month for the stated requirements</p>
+<div class="bar"><span>Scale</span><div><i style="width:100%"></i></div><b>$420</b></div>
+<div class="bar accent"><span>Team</span><div><i style="width:37.85714%"></i></div><b>$159</b></div>
+</figure>
+<noscript>Enable JavaScript locally for interactive review. The example above compares two flat prices for nine seats and single sign-on.</noscript>
+<div id="evidence"></div>
+</article></div>
+<footer><span>Internal review only</span><span>Local files · No network · No CRM writes</span></footer>
+</main>
+<script type="application/json" id="example">__DATA__</script>
+<script type="module">
+__ENGINE__
+__APP__
+</script>
+</body></html>

@@ -1,0 +1,95 @@
+{
+  "schema": "campaign-review/1",
+  "as_of": "2026-12-15T10:00:00Z",
+  "scope": "current_review_of_mature_contacts",
+  "authority": "none",
+  "external_actions": 0,
+  "results": [
+    {
+      "campaign": "Alpha",
+      "hours": 24,
+      "covered_through": "2026-12-15T10:00:00Z",
+      "tally": {
+        "enrolled": 8,
+        "mature": 7,
+        "open_window": 1,
+        "bounced": 1,
+        "unknown_delivery": 0,
+        "delivered": 6,
+        "unknown_reply": 0,
+        "any_reply": 2,
+        "buyer_reply": 1,
+        "automatic_only": 1,
+        "service_request": 0,
+        "direct_sales_question": 1,
+        "reviewable_sales": 1,
+        "stop_in_reply": 1,
+        "booked": 1,
+        "held": 1,
+        "unlinked_booking": 0
+      },
+      "any_reply_per_delivered": {
+        "numerator": 2,
+        "denominator": 6
+      },
+      "reviewable_sales_per_delivered": {
+        "numerator": 1,
+        "denominator": 6
+      },
+      "exceptions": [
+        {
+          "member": "A8",
+          "reason": "window_open"
+        }
+      ],
+      "next": "Separate automatic and indirect responses before assessing relevance."
+    },
+    {
+      "campaign": "Beta",
+      "hours": 24,
+      "covered_through": "2026-12-15T10:00:00Z",
+      "tally": {
+        "enrolled": 8,
+        "mature": 7,
+        "open_window": 1,
+        "bounced": 1,
+        "unknown_delivery": 0,
+        "delivered": 6,
+        "unknown_reply": 0,
+        "any_reply": 2,
+        "buyer_reply": 2,
+        "automatic_only": 0,
+        "service_request": 1,
+        "direct_sales_question": 1,
+        "reviewable_sales": 0,
+        "stop_in_reply": 1,
+        "booked": 1,
+        "held": 0,
+        "unlinked_booking": 1
+      },
+      "any_reply_per_delivered": {
+        "numerator": 2,
+        "denominator": 6
+      },
+      "reviewable_sales_per_delivered": {
+        "numerator": 0,
+        "denominator": 6
+      },
+      "exceptions": [
+        {
+          "member": "B1",
+          "reason": "sales_on_hold_now"
+        },
+        {
+          "member": "B3",
+          "reason": "appointment_without_thread"
+        },
+        {
+          "member": "B8",
+          "reason": "window_open"
+        }
+      ],
+      "next": "Inspect held sales requests before editing the campaign."
+    }
+  ]
+}

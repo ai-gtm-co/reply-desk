@@ -1,0 +1,58 @@
+import {strict as assert} from 'node:assert';
+import {readFileSync} from 'node:fs';
+import {inputs,readBatch,review,score,blind,fingerprint,fieldCSV,queueCSV} from './engine.mjs';
+import {diagnose} from './campaign.mjs';
+const get=n=>readFileSync(new URL('./example/'+n,import.meta.url),'utf8');
+const raw=Object.fromEntries(inputs.map(n=>[n,get(n)])), book=readBatch(raw);
+function edit(name,p,q) {
+  assert.ok(raw[name].includes(p),'Fixture changed');
+  return {...raw,[name]:raw[name].replace(p,q)};
+}
+const row=(b,id,t)=>review(b,t).rows.find(r=>r.case_id===id);
+const a=row(book,'Q-101'),prior=row(book,'Q-101',book.m.first_cut);
+assert.equal(prior.comparison.monthly_minor,42000);
+assert.equal(a.comparison.current_premium_minor,26100);
+assert.equal(prior.fields[1].citation.event,a.fields[1].citation.event);
+assert.equal(prior.stop,'marketing');
+assert.equal(row(book,'Q-109').stop,'marketing');
+assert.ok(a.tasks.includes('human')&&a.tasks.includes('suppression'));
+assert.equal(row(book,'Q-103').reasons[0],'rep_edit');
+assert.equal(row(book,'Q-107').reasons[0],'fork');
+assert.equal(row(book,'Q-104').stop,'unknown');
+assert.equal(row(book,'Q-102').decision,'HOLD');
+assert.equal(row(book,'Q-113').notes[0],'confirm_quantity');
+const revised=edit('events.csv',',seats,32,,S1',',attendees,32,,');
+assert.equal(row(readBatch(revised),'Q-113').decision,'ROUTE');
+const bad=readBatch(edit('events.csv','E101-2,Q-101,A101','E101-2,Q-101,A108'));
+assert.equal(row(bad,'Q-101').decision,'HOLD');
+assert.equal(row(bad,'Q-101').events.length,0);
+const denied=readBatch(edit('register.csv','M101-5,v1,desk,qualification,allowed','M101-5,v1,desk,qualification,revoked'));
+for(const t of [book.m.first_cut,book.m.as_of]) {
+  assert.equal(row(denied,'Q-101',t).events.length,0);
+  assert.equal(row(denied,'Q-109',t).decision,'HOLD');
+  assert.ok(!fieldCSV(review(denied,t)).includes('M101-'));
+}
+assert.equal(row(readBatch(edit('register.csv','2027-01-01T00:00:00Z',book.m.as_of)),'Q-101').decision,'HOLD');
+assert.equal(row(readBatch(edit('plans.csv','Team,20,yes,15900','Team,20,yes,42000')),'Q-101').comparison.choices.length,2);
+assert.throws(()=>readBatch(edit('cases.csv','Q-102','q-101')),/repeats/);
+assert.throws(()=>readBatch(edit('cases.csv','Q-102,A102','Q-102,=102')),/invalid/);
+assert.throws(()=>readBatch(edit('cases.csv','Q-110,A110','Q-110,A101')),/split/);
+assert.throws(()=>readBatch(edit('control.csv',',18,53,',',18,52,')),/roster/);
+assert.equal(queueCSV(review(book)).trim().split('\n').length,19);
+assert.ok(!JSON.stringify(blind(book)).includes('decision'));
+const labels=get('labels.csv'),baseline=get('baseline.csv'),key=await fingerprint(raw);
+assert.throws(()=>score(book,key,labels.replace('Q-102','Q-101'),baseline),/repeats/);
+assert.throws(()=>score(book,key,labels,baseline.trim().split('\n').slice(1).join('\n')));
+assert.throws(()=>score(book,key,labels.replace(key,'other'),baseline),/different/);
+assert.notEqual(key,await fingerprint(revised));
+const test=score(book,key,labels,baseline).groups.holdout;
+assert.deepEqual(test.candidate.errors.map(r=>r.case_id),['Q-113']);
+assert.equal(test.candidate.unjudgeable,1);
+const campaigns=get('campaigns.csv'),members=get('enrollments.csv');
+const comp=diagnose(book,campaigns,members).results;
+assert.deepEqual(comp.map(c=>c.tally.reviewable_sales),[1,0]);
+assert.deepEqual(comp.map(c=>c.tally.any_reply),[2,2]);
+assert.equal(comp[1].tally.unlinked_booking,1);
+assert.equal(diagnose(book,campaigns,members.replace('delivered,2026-12-14T09:51:00Z','unknown,')).results[0].any_reply_per_delivered,null);
+assert.throws(()=>diagnose(book,campaigns,members.replace('PC-B3','P101')),/distinct/);
+console.log('Worked cases and changed inputs passed. No external operations.');

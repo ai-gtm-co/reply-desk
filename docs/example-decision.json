@@ -1,0 +1,36 @@
+{
+  "authority": "none",
+  "checked": [
+    "Five coded CSVs at the control cut",
+    "Review population",
+    "Stop cases and distinct contacts"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "exact_stop_contacts": null,
+    "held": 9,
+    "known_stop_cases": 4,
+    "known_stop_contacts": 3,
+    "mixed": 8,
+    "overdue": 4,
+    "pending_changes": 6,
+    "proposals": 4,
+    "route": 5,
+    "stop_coverage": "INCOMPLETE",
+    "threads": 18,
+    "uncertain": 1
+  },
+  "input_sha256": "b6c2ce0925e377bc84b8e49a69d4b1645387f0229e26a73d16c18e74091166a1",
+  "mode": "example",
+  "next": "Enforce known stops. Keep uncertain threads on hold and reconcile the missing contact evidence.",
+  "owner": "Revenue operations and channel owner",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Message body interpretation",
+    "Whether the provider honored a stop",
+    "Authorization to contact a buyer"
+  ],
+  "workflow": "reply-desk"
+}
