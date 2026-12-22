@@ -3,7 +3,7 @@
   <img src="docs/cover.svg" width="1200" alt="Reply Desk · A buyer corrects 41 seats to nine. The proposed plan changes and a marketing stop remains. Fictional example.">
 </picture></h1>
 
-[**Start here**](#work-the-first-two-minutes) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Data dictionary](INPUTS.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
+[**Start here**](#work-the-first-two-minutes) &nbsp; · &nbsp; [Inbox to CRM](docs/inbox-to-crm.md) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Data dictionary](INPUTS.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
 
 **A buyer wants a quote, corrects the order and opts out of campaigns.** A single inbox label loses two decisions. Review the proposed CRM changes, the evidence behind them and the marketing stop together.
 
