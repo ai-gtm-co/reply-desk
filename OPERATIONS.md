@@ -33,7 +33,7 @@ If an export lacks a property revision, request an independently versioned snaps
 
 ## Fit the review into an existing workflow
 
-For a supervised n8n-style process, place a bounded export before this review and keep side effects downstream of human approval. The provided commands run locally without an automation service.
+For a supervised automation workflow, place a bounded export before this review and keep side effects downstream of human approval. The provided commands run locally without an automation service.
 
 1. Materialize a dated snapshot and independent roster. Assign one batch owner and one policy version.
 2. Run the review. A nonzero command exit closes the whole intake for correction. A row-level hold keeps other complete cases visible.

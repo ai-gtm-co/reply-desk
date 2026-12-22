@@ -1,11 +1,28 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Reply Desk · A buyer corrects 41 seats to nine. The proposed plan changes and a marketing stop remains. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Reply Desk · Turn a buyer reply into a CRM review that respects opt-outs.">
 </picture></h1>
 
-[**Start here**](#work-the-first-two-minutes) &nbsp; · &nbsp; [Inbox to CRM](docs/inbox-to-crm.md) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Data dictionary](INPUTS.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
+**A buyer asks for pricing, corrects the order and opts out of campaigns in one reply.** Separate the proposed CRM edit, the internal handoff and the contact restriction. A single inbox label loses two of those decisions.
 
-**A buyer wants a quote, corrects the order and opts out of campaigns.** A single inbox label loses two decisions. Review the proposed CRM changes, the evidence behind them and the marketing stop together.
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Inbox to CRM](docs/inbox-to-crm.md) &nbsp; · &nbsp; [Reply rules](engine.mjs)
+
+| Three decisions from one inbox | What to expect |
+| --- | --- |
+| **Bring** | Five linked CSVs of coded reply events, cases, plans, review controls and the source register. Raw emails require interpretation first. |
+| **Read** | Counts of held threads, proposed field changes, internal routes and known contacts with a stop. |
+| **Revenue operations and channel owner** | Enforce confirmed stops in the sending system. Keep uncertain matches on hold and verify the destination record before applying a proposal. |
+
+## Which plan still fits
+
+In the fictional thread, the buyer corrects 41 seats to nine. The recommended plan changes. The marketing stop remains.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
+  <img src="docs/decision.svg" width="940" alt="Scale at 41 seats lists for $420 per month. At nine seats Team fits at $159. Both include SSO. Fictional example.">
+</picture>
+
+[Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
 
 ## Work the first two minutes
 
@@ -17,24 +34,42 @@ Open [Reply-Desk.html](Reply-Desk.html) from the extracted folder. It runs offli
 
 The final queue contains 18 fictional threads. Nine need resolution, four have field proposals and five need internal routing. No message is sent, no enrollment changes and no CRM property is written.
 
+## Use your own data
+
+Use Node.js 22.18 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+node handoff.mjs --init ../reply-desk-input
+node handoff.mjs --folder ../reply-desk-input
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Keep the inputs and results outside Git.
+
+**Read the result.** Compare `known_stop_cases` with `known_stop_contacts`. Several threads can belong to one person. Check `stop_coverage` before treating any contact as clear.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder command uses fictional inputs for this run. Four known stop cases concern three contacts. One thread has incomplete coverage.
+
+~~~sh
+node handoff.mjs --example
+~~~
+
+Expect `HOLD` and exit 3. Enforce known stops. Keep uncertain threads on hold and reconcile the missing contact evidence.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
 ## Reproduce the review
 
-Extract the whole ZIP or clone the repository. From its root, run the example with Node.js 22. No packages, keys or account needed.
+From the project root, use Node.js 22.18 to run the fictional case locally.
 
 ~~~sh
 node try-case.mjs
 ~~~
 
 The [exercise](try-case.mjs) checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add `--json` for the underlying figures.
-
-## Which plan still fits
-
-<picture>
-  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
-  <img src="docs/decision.svg" width="940" alt="Scale at 41 seats lists for $420 per month. At nine seats Team fits at $159. Both include SSO. Fictional example.">
-</picture>
-
-*Fictional data.* [Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
 
 The command revokes a source in memory. Both affected threads must be held and the field export must withhold that source. It then reloads the original fictional inputs.
 
@@ -61,23 +96,13 @@ Find **Q-113**. Does 32 refer to seats or people attending a demo? Change the in
 
 Read [the input contract](INPUTS.md) and [operator procedure](OPERATIONS.md) before using a permitted, coded export. Keep message bodies and direct identifiers out. A local suppression task cannot verify a live opt-out or grant contact permission.
 
-## Review a folder
-
-Four known stop cases concern three contacts. One thread has incomplete coverage. This is the fictional input for the folder command.
-
-~~~sh
-node handoff.mjs --example
-~~~
-
-Expect `HOLD` and exit 3. Enforce known stops. Keep uncertain threads on hold and reconcile the missing contact evidence.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 Count opt-out cases and distinct confirmed contacts separately. Reconcile the unresolved identities before reporting a coverage rate. Sample proposed field changes against the most recent buyer correction.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+Use [the five reply procedures](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/reply-guides.md) for the human interpretation step. Keep the evidence for restrictions separate from the request for service.
 
 ## Scope and feedback
 

@@ -4,22 +4,11 @@
 
 **Revenue operations and channel owner** · Count distinct stops, held cases, proposals and internal routing before follow-up.
 
-## Reproduce the supplied decision
-
-Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-node handoff.mjs --describe
-node handoff.mjs --example
-~~~
-
-**HOLD** · Four known stop cases concern three contacts. One thread has incomplete coverage.
-
-There are 18 threads. Nine holds, four proposals and five internal routes partition that set. One person may have multiple cases. The exact stop count stays null until every thread has coverage. Enforce the known stops immediately.
-
-[Inspect the fictional decision](example-decision.json). Enforce known stops. Keep uncertain threads on hold and reconcile the missing contact evidence.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Node.js 22.18 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -47,6 +36,8 @@ Use one workspace with opaque IDs. A single person can have several cases. Route
 [See the changed decision](changed-decision.json) · Expected state `HOLD`.
 
 ## What to take to the meeting
+
+**Revenue operations and channel owner** — Compare `known_stop_cases` with `known_stop_contacts`. Several threads can belong to one person. Check `stop_coverage` before treating any contact as clear.
 
 Confirm each stop with the channel owner and separate internal routing from follow-up permission.
 
@@ -78,6 +69,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Check the five CSV headers, event IDs, scope, permissions and independently supplied control totals.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+node handoff.mjs --describe
+node handoff.mjs --example
+~~~
+
+**HOLD** · Four known stop cases concern three contacts. One thread has incomplete coverage.
+
+There are 18 threads. Nine holds, four proposals and five internal routes partition that set. One person may have multiple cases. The exact stop count stays null until every thread has coverage. Enforce the known stops immediately.
+
+[Inspect the fictional decision](example-decision.json). Enforce known stops. Keep uncertain threads on hold and reconcile the missing contact evidence.
 
 ## Local operating limits
 
