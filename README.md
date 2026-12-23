@@ -52,6 +52,37 @@ Recover the missing event before releasing the extra thread. Four known stop cas
 
 [Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the outbound route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#outbound)
 
+## Review proposed follow-ups against opt-outs
+
+**Bring these records.** Exports of cases, plans, reply events, the register and control totals at the same cutoff. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/samuelgtm/sales-claim-checker)
+
+From this checkout, use Python 3.12 and Node.js 22.18 or newer. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+
+~~~sh
+python -I -B -S agent.py init ../packets/reply-desk
+python -I -B -S agent.py run ../packets/reply-desk --save ../reply-desk-decision.json
+~~~
+
+**Expected result · `HOLD`.** Nine threads need a hold and three distinct contacts have known stops. Reconcile the missing replies before clearing the queue. A business hold exits with code 3.
+
+For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside `reply-desk/` are `cases.csv`, `control.csv`, `events.csv`, `plans.csv`, `register.csv`.
+
+<details>
+<summary>Open this review in Revenue desk</summary>
+
+Use the matching [Revenue Skills installation](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md) alongside this checkout. Start here, then switch into the sibling directory.
+
+~~~sh
+cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../reply-desk-cut
+python -I -B -S gtm.py run-all ../reply-desk-cut --exports ../packets --only reply-desk --out ../reply-desk-checks
+python -I -B -S gtm.py dashboard ../reply-desk-cut --run ../reply-desk-checks --out ../reply-desk-desk.html
+~~~
+
+Open the local HTML file and select **Reviews** for the finding, next step and reviewer. Keep `reply-desk-checks/run.json` with the source cut. The [complete outbound review](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#outbound) requires the other packets too.
+
+</details>
+
 ## Use your own data
 
 Use Node.js 22.18 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
