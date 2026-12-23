@@ -5,7 +5,7 @@
 
 **A buyer asks for pricing, corrects the order and opts out of campaigns in one reply.** Separate the proposed CRM edit, the internal handoff and the contact restriction. A single inbox label loses two of those decisions.
 
-[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Agent handoffs](#pick-a-procedure) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Inbox to CRM](docs/inbox-to-crm.md) &nbsp; · &nbsp; [Reply rules](engine.mjs)
 
@@ -37,6 +37,20 @@ Open [Reply-Desk.html](Reply-Desk.html) from the extracted folder. It runs offli
 - Expand **Source history**. Compare event time with receipt time. The campaign stop still applies when revisiting the early view. Find the same person's billing request in **Q-109**.
 
 The final queue contains 18 fictional threads. Nine need resolution, four have field proposals and five need internal routing. No message is sent, no enrollment changes and no CRM property is written.
+
+## Which proposed changes survive a missing reply?
+
+Fictional replay with one change to the input.
+
+| Event export | All events | Last event omitted |
+| --- | --- | --- |
+| Held threads | 9 of 18 | 10 of 18 |
+| Proposed changes | 4 proposals | 3 proposals |
+| Review | [HOLD](docs/example-decision.json) | [HOLD](docs/changed-decision.json) |
+
+Recover the missing event before releasing the extra thread. Four known stop cases still refer to three known contacts. Treat the full suppression count as unknown.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the outbound route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#outbound)
 
 ## Use your own data
 
