@@ -56,11 +56,12 @@ Recover the missing event before releasing the extra thread. Four known stop cas
 
 **Bring these records.** Exports of cases, plans, reply events, the register and control totals at the same cutoff. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/samuelgtm/sales-claim-checker)
 
-From this checkout, use Python 3.12 and Node.js 22.18 or newer. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+From this checkout, use Python 3.12 and Node.js 22.18 or newer. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. [Preflight](docs/agent-run.md#check-the-packet-before-review) checks the inputs. The last command checks that the same files reached the decision.
 
 ~~~sh
 python -I -B -S agent.py init ../packets/reply-desk
-python -I -B -S agent.py run ../packets/reply-desk --save ../reply-desk-decision.json
+python -I -B -S agent.py preflight ../packets/reply-desk --save ../reply-desk-ready.json
+python -I -B -S agent.py run ../packets/reply-desk --expect ../reply-desk-ready.json --save ../reply-desk-decision.json
 ~~~
 
 **Expected result · `HOLD`.** Nine threads need a hold and three distinct contacts have known stops. Reconcile the missing replies before clearing the queue. A business hold exits with code 3.
