@@ -13,6 +13,8 @@
 | **Read** | Counts of held threads, proposed field changes, internal routes and known contacts with a stop. |
 | **Revenue operations and channel owner** | Enforce confirmed stops in the sending system. Keep uncertain matches on hold and verify the destination record before applying a proposal. |
 
+Run `node handoff.mjs --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## Which plan still fits
 
 In the fictional thread, the buyer corrects 41 seats to nine. The recommended plan changes. The marketing stop remains.

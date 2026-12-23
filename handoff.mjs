@@ -83,7 +83,21 @@ function save(path,receipt){
   writeFileSync(file,JSON.stringify(receipt,null,2)+'\n',{flag:'wx',mode:0o600})
 }
 
+function brief(out){
+  const lines=[out.state + '  ' + out.owner + (out.mode === 'example' ? '  /  Fictional example' : '')]
+  const f=out.facts
+  if(f && Object.keys(f).length && ['REVIEW','HOLD'].includes(out.state)){
+    lines.push(f.held + ' of ' + f.threads + ' threads need review. ' + f.overdue + ' are past due.')
+    lines.push(f.known_stop_contacts + ' known contacts need a stop. ' + f.uncertain + ' threads still have uncertain evidence.')
+    lines.push(f.pending_changes + ' changes await verification. Stop coverage is ' + f.stop_coverage.toLowerCase() + '.')
+  }
+  lines.push(out.next)
+  return lines.join('\n')
+}
+
 function main(args){
+  const human=args.includes('--brief')
+  if(human)args=args.filter(x=>x!=='--brief')
   if(args[0]==='--describe'&&args.length===1)return say(manifest)
   if(args[0]==='--help'&&args.length===1)return console.log(manifest.commands.join('\n'))
   let target
@@ -147,7 +161,8 @@ function main(args){
     process.exitCode=2
     return
   }
-  say(out)
+  if(human)console.log(brief(out))
+  else say(out)
   process.exitCode=codes[out.state]
 }
 main(process.argv.slice(2))
