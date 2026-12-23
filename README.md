@@ -5,6 +5,8 @@
 
 **A buyer asks for pricing, corrects the order and opts out of campaigns in one reply.** Separate the proposed CRM edit, the internal handoff and the contact restriction. A single inbox label loses two of those decisions.
 
+[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Agent handoffs](#pick-a-procedure) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Inbox to CRM](docs/inbox-to-crm.md) &nbsp; · &nbsp; [Reply rules](engine.mjs)
 
 | Three decisions from one inbox | What to expect |
