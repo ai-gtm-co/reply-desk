@@ -5,7 +5,7 @@
 
 **A buyer asks for pricing, corrects the order and opts out of campaigns in one reply.** Separate the proposed CRM edit, the internal handoff and the contact restriction. A single inbox label loses two of those decisions.
 
-[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Inbox to CRM](docs/inbox-to-crm.md) &nbsp; · &nbsp; [Reply rules](engine.mjs)
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Agent handoffs](#pick-a-procedure) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Inbox to CRM](docs/inbox-to-crm.md) &nbsp; · &nbsp; [Reply rules](engine.mjs)
 
 | Three decisions from one inbox | What to expect |
 | --- | --- |
@@ -82,6 +82,12 @@ node run.mjs score example
 
 ## Pick a procedure
 
+Give an agent the entire folder for a single procedure. It can prepare the evidence and a proposed handoff without access to the inbox. Each folder includes `SKILL.md` and a worked `references/brief.md`. A human owns the decision.
+
+> Use $gtm-reply-triage to review the coded events in this thread. Separate the quote request from the billing issue and the marketing stop. Give each duty an owner, original deadline and closure evidence. Do not send a reply.
+
+[Read the worked handoff](skills/gtm-reply-triage/references/brief.md) · [Install these skills from Revenue Skills](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/agents.md)
+
 | Decision | Guide |
 | --- | --- |
 | Separate a price request from an opt-out | [Reply triage](skills/gtm-reply-triage/SKILL.md) |
@@ -106,6 +112,6 @@ Use [the five reply procedures](https://github.com/ai-gtm-co/revenue-skills/blob
 
 ## Scope and feedback
 
-Version 0.3.0. All worked records are fictional. See the [rights notice](LICENSE). This edition adds no project-wide open-source license. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
+The 0.3.0 release predates the standalone handoff guides on main. All worked records are fictional. See the [rights notice](LICENSE). This edition adds no project-wide open-source license. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
 
 [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)

@@ -1,6 +1,6 @@
 # Files also available in Revenue Skills
 
-These files in Reply Desk 0.3.0 match the corresponding files distributed in Revenue Skills 0.3.0 byte for byte. The paths start at the root of each repository.
+This table records a historical comparison of the two 0.3.0 releases. The current procedural guides on main include additional handoff instructions. Use [the current Revenue Skills folders](https://github.com/ai-gtm-co/revenue-skills/tree/main/skills) for independently packaged skills with their own notices. The paths start at the root of each repository.
 
 | Reply Desk | Revenue Skills |
 | --- | --- |

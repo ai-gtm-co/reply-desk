@@ -2,6 +2,13 @@
 
 > Count distinct stops, held cases, proposals and internal routing before follow-up.
 
+## Prepare a human decision
+
+- [Review guides](README.md#pick-a-procedure) cover five distinct tasks. Each complete folder is self-contained.
+- [Mixed reply handoff](skills/gtm-reply-triage/references/brief.md) shows what to ask for and return to the operator.
+
+Use approved, coded evidence. A suggestion has no external authority. Never infer permission to contact someone, write a field or apply a plan change.
+
 ## Local use
 
 - [Operating contract](workflow.json) lists files, parameters, commands and outcomes.
