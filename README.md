@@ -162,6 +162,6 @@ Use [the five reply procedures](https://github.com/ai-gtm-co/revenue-skills/blob
 
 ## Scope and feedback
 
-The 0.3.0 release predates the standalone handoff guides on main. All worked records are fictional. See the [rights notice](LICENSE). This edition adds no project-wide open-source license. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
+The 0.3.0 release predates the standalone handoff guides on main. All worked records are fictional. See the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
 
 [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)
