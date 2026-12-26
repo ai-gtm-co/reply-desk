@@ -1,0 +1,4 @@
+plan,seat_limit,sso,monthly_minor
+Starter,10,no,4900
+Team,20,yes,15900
+Scale,80,yes,42000

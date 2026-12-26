@@ -1,0 +1,2 @@
+workspace,reader,first_cut,as_of,currency,source,edition,case_id,account,contact,thread,author,purpose,access,expires_at,occurred_at,received_at,sha256
+North,desk,2026-12-15T09:15:00Z,2026-12-15T10:00:00Z,USD,M101-1,v1,Q-101,A101,P101,T101,buyer,qualification,allowed,2027-01-01T00:00:00Z,2026-12-15T09:02:00Z,2026-12-15T09:03:00Z,c403e9ab05e1adc81fed136347ac1e9bd0e0adf9451397d38065c30cfe91621b

@@ -1,0 +1,2 @@
+case_id,account,contact,thread,deal,origin,owner,due_at,association,block,seats,seats_rev,sso,sso_rev,current_plan,cohort
+Q-101,A101,P101,T101,D101,campaign,West,2026-12-15T09:45:00Z,matched,clear,25,S1,no,A1,Scale,holdout
