@@ -1,0 +1,42 @@
+{
+  "schema": "renewal-source/1",
+  "scope": "fictional-west",
+  "as_of": "2027-02-23",
+  "cases": [
+    {
+      "id": "R-17",
+      "owner": "seller-a",
+      "marketing": "opt-out",
+      "documents": [
+        {
+          "id": "notice-17",
+          "replaces": null,
+          "observed": "2027-02-19",
+          "signed": true,
+          "text": "Effective 2027-02-01.\nRenew on 2027-05-01.\nGive 60 days notice.\nDeliver written notice by portal.\nQuote 12000 USD cents per seat.\n> Exception allowing notice by email."
+        },
+        {
+          "id": "revision-17",
+          "replaces": "notice-17",
+          "observed": "2027-02-22",
+          "signed": true,
+          "text": "Effective 2027-02-21.\nQuote 11000 USD cents per seat."
+        }
+      ]
+    },
+    {
+      "id": "R-09",
+      "owner": "seller-b",
+      "marketing": "unknown",
+      "documents": [
+        {
+          "id": "notice-09",
+          "replaces": null,
+          "observed": "2027-02-20",
+          "signed": true,
+          "text": "Effective 2027-01-01.\nRenew on 2027-04-15.\nGive 30 days notice.\nDeliver written notice by post.\nQuote 9000 EUR cents per seat."
+        }
+      ]
+    }
+  ]
+}
