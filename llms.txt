@@ -2,6 +2,14 @@
 
 > Count distinct stops, held cases, proposals and internal routing before follow-up.
 
+## Version 0.4.0
+
+- Start in the complete repository or extracted release with `node handoff.mjs --example --brief` using Node.js 22.18. This example requires no account.
+- [Agent entry](agent.py) uses Python 3.12 and Node.js 22.18. Run `python -I -B -S agent.py example` for a machine-readable decision.
+- Verify a corrected seat count and preserve the marketing restriction. Run `node reply-evidence.mjs example/reply --brief`.
+- [License](LICENSE) · [Scope and exclusions](NOTICE.md) · [Report a discrepancy](CONTRIBUTING.md)
+- Keep source data private. REVIEW (0) requires a person. HOLD (3) and UNVERIFIED (4) are completed business outcomes. INVALID (2) means the input needs repair. No result grants authority to act.
+
 ## Prepare a human decision
 
 - [Review guides](README.md#pick-a-procedure) cover five distinct tasks. Each complete folder is self-contained.
